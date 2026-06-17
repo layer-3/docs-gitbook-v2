@@ -15,20 +15,56 @@ Retrieve exchange information including available spot markets and their details
 **Authentication:** Not required
 {% endhint %}
 
+{% hint style="warning" %}
+**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /spot/account/market-fee-rate`](#get-spotaccountmarket-fee-rate).
+{% endhint %}
+
 **Response**:
 
 ```json
 {
   "timezone": "UTC",
-  "server_time": 1640995200000,
+  "server_time": 1781702612915,
+  "assets": [
+    {
+      "asset": "ETH",
+      "name": "Ethereum",
+      "decimals": 17,
+      "display_precision": 8,
+      "is_stablecoin": false,
+      "min_withdraw_amount": "0.005"
+    },
+    {
+      "asset": "USDT",
+      "name": "Tether USD",
+      "decimals": 6,
+      "display_precision": 2,
+      "is_stablecoin": true,
+      "min_withdraw_amount": "5"
+    }
+  ],
   "symbols": [
     {
-      "symbol": "BTCYTEST.USD",
+      "symbol": "ETHUSDT",
       "status": "active",
-      "base_asset": "BTC",
-      "base_asset_precision": 8,
-      "quote_asset": "YTEST.USD",
-      "quote_asset_precision": 8
+      "base_asset_name": "Ethereum",
+      "base_asset": "ETH",
+      "base_asset_precision": 17,
+      "quote_asset_name": "Tether USD",
+      "quote_asset": "USDT",
+      "quote_asset_precision": 6,
+      "amount_precision": 8,
+      "price_precision": 8,
+      "maker_fee_rate": "0.0008",
+      "taker_fee_rate": "0.001",
+      "market_order_slippage_tolerance": "0.050000",
+      "max_allowed_leverage": "",
+      "filters": [
+        {"filter_type": "DEPTH_MERGE", "config": {"depth_level": ["0.01", "0.1", "1", "10", "100"]}},
+        {"filter_type": "LOT_SIZE", "config": {"step_size": "0.001", "min_qty": "0.001", "max_qty": "50000"}},
+        {"filter_type": "MIN_NOTIONAL", "config": {"min_notional": "1"}},
+        {"filter_type": "PRICE_FILTER", "config": {"tick_size": "0.01", "min_price": "1000", "max_price": "100000"}}
+      ]
     }
   ]
 }
@@ -36,17 +72,33 @@ Retrieve exchange information including available spot markets and their details
 
 **Response Fields**:
 
-| Field                             | Type    | Description                                |
-| --------------------------------- | ------- | ------------------------------------------ |
-| `timezone`                        | string  | Exchange timezone                          |
-| `server_time`                     | integer | Current server timestamp in milliseconds   |
-| `symbols`                         | array   | Array of available spot trading symbols    |
-| `symbols[].symbol`                | string  | Trading symbol name (e.g., "BTCYTEST.USD") |
-| `symbols[].status`                | string  | Market status (e.g., "active")             |
-| `symbols[].base_asset`            | string  | Base asset symbol (e.g., "BTC")            |
-| `symbols[].base_asset_precision`  | integer | Decimal precision for base asset           |
-| `symbols[].quote_asset`           | string  | Quote asset symbol (e.g., "YTEST.USD")     |
-| `symbols[].quote_asset_precision` | integer | Decimal precision for quote asset          |
+| Field                               | Type           | Description                                                                                                                                          |
+| ----------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `timezone`                          | string         | Exchange timezone                                                                                                                                    |
+| `server_time`                       | integer        | Current server timestamp in milliseconds                                                                                                             |
+| `assets`                            | array          | Array of supported assets                                                                                                                            |
+| `assets[].asset`                    | string         | Asset symbol (e.g., "ETH")                                                                                                                            |
+| `assets[].name`                     | string         | Human-readable asset name                                                                                                                            |
+| `assets[].decimals`                 | integer        | On-chain token decimals                                                                                                                              |
+| `assets[].display_precision`        | integer        | Display precision for the asset in UI                                                                                                                |
+| `assets[].is_stablecoin`            | boolean        | Whether the asset is a stablecoin                                                                                                                     |
+| `assets[].min_withdraw_amount`      | decimal string | Minimum withdrawal amount for the asset                                                                                                               |
+| `symbols`                           | array          | Array of available spot trading symbols                                                                                                               |
+| `symbols[].symbol`                  | string         | Trading symbol name (e.g., "ETHUSDT")                                                                                                                 |
+| `symbols[].status`                  | string         | Market status (e.g., "active")                                                                                                                       |
+| `symbols[].base_asset_name`         | string         | Display name for base asset                                                                                                                          |
+| `symbols[].base_asset`              | string         | Base asset symbol (e.g., "ETH")                                                                                                                       |
+| `symbols[].base_asset_precision`    | integer        | Decimal precision for base asset                                                                                                                     |
+| `symbols[].quote_asset_name`        | string         | Display name for quote asset                                                                                                                         |
+| `symbols[].quote_asset`             | string         | Quote asset symbol (e.g., "USDT")                                                                                                                     |
+| `symbols[].quote_asset_precision`   | integer        | Decimal precision for quote asset                                                                                                                    |
+| `symbols[].amount_precision`        | integer        | Decimal precision for amount (base asset)                                                                                                            |
+| `symbols[].price_precision`         | integer        | Decimal precision for price (quote asset)                                                                                                            |
+| `symbols[].maker_fee_rate`          | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /spot/account/market-fee-rate`](#get-spotaccountmarket-fee-rate). |
+| `symbols[].taker_fee_rate`          | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /spot/account/market-fee-rate`](#get-spotaccountmarket-fee-rate). |
+| `symbols[].market_order_slippage_tolerance` | decimal string | Max slippage tolerated for market orders on this symbol                                                                                       |
+| `symbols[].max_allowed_leverage`    | decimal string | Max allowed leverage (empty for spot)                                                                                                                |
+| `symbols[].filters`                 | array          | Trading rules (PRICE\_FILTER, LOT\_SIZE, MIN\_NOTIONAL, DEPTH\_MERGE)                                                                                |
 
 **Status Codes**:
 
