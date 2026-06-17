@@ -16,7 +16,7 @@ Retrieve exchange information for perpetuals markets including available markets
 {% endhint %}
 
 {% hint style="warning" %}
-**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /perpetual/account/market-fee-rate`](#get-perpetualaccountmarket-fee-rate).
+**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /perpetual/account/market-fee-rate`](#get-perpetual-account-market-fee-rate).
 {% endhint %}
 
 **Response**:
@@ -69,8 +69,8 @@ Retrieve exchange information for perpetuals markets including available markets
 | `symbols[].price_precision`          | integer        | Decimal precision for price (quote asset)                                                                                                                     |
 | `symbols[].amount_display_precision` | integer        | Display precision for amount in UI                                                                                                                            |
 | `symbols[].price_display_precision`  | integer        | Display precision for price in UI                                                                                                                             |
-| `symbols[].maker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](#get-perpetualaccountmarket-fee-rate). |
-| `symbols[].taker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](#get-perpetualaccountmarket-fee-rate). |
+| `symbols[].maker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](#get-perpetual-account-market-fee-rate). |
+| `symbols[].taker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](#get-perpetual-account-market-fee-rate). |
 | `symbols[].max_allowed_leverage`     | decimal string | Max allowed leverage (e.g., "100")                                                                                                                            |
 | `symbols[].maintenance_margin_rate`  | decimal string | Maintenance margin rate (MMR) for this market (e.g., `"0.007"` = 0.7%). Tiered maintenance on positions may still compute `maintenance_margin` from brackets. |
 | `symbols[].filters`                  | array          | Trading rules (PRICE\_FILTER, LOT\_SIZE, MIN\_NOTIONAL, DEPTH\_MERGE)                                                                                         |
