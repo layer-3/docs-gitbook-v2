@@ -16,7 +16,7 @@ Retrieve exchange information including available spot markets and their details
 {% endhint %}
 
 {% hint style="warning" %}
-**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /spot/account/market-fee-rate`](#get-spotaccountmarket-fee-rate).
+**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /spot/account/market-fee-rate`](#get-spot-account-market-fee-rate).
 {% endhint %}
 
 **Response**:
@@ -94,8 +94,8 @@ Retrieve exchange information including available spot markets and their details
 | `symbols[].quote_asset_precision`   | integer        | Decimal precision for quote asset                                                                                                                    |
 | `symbols[].amount_precision`        | integer        | Decimal precision for amount (base asset)                                                                                                            |
 | `symbols[].price_precision`         | integer        | Decimal precision for price (quote asset)                                                                                                            |
-| `symbols[].maker_fee_rate`          | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /spot/account/market-fee-rate`](#get-spotaccountmarket-fee-rate). |
-| `symbols[].taker_fee_rate`          | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /spot/account/market-fee-rate`](#get-spotaccountmarket-fee-rate). |
+| `symbols[].maker_fee_rate`          | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /spot/account/market-fee-rate`](#get-spot-account-market-fee-rate). |
+| `symbols[].taker_fee_rate`          | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /spot/account/market-fee-rate`](#get-spot-account-market-fee-rate). |
 | `symbols[].market_order_slippage_tolerance` | decimal string | Max slippage tolerated for market orders on this symbol                                                                                       |
 | `symbols[].max_allowed_leverage`    | decimal string | Max allowed leverage (empty for spot)                                                                                                                |
 | `symbols[].filters`                 | array          | Trading rules (PRICE\_FILTER, LOT\_SIZE, MIN\_NOTIONAL, DEPTH\_MERGE)                                                                                |
