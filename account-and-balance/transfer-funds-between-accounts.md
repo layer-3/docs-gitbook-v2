@@ -1,8 +1,8 @@
 ---
-icon: money-bill-transfer
 description: >-
   How to move funds between Account Balance, Trading Account, and Perpetual
   Account, and which transfers apply to your account type.
+icon: money-bill-transfer
 ---
 
 # How to Transfer Funds Between Accounts
@@ -17,8 +17,6 @@ Yellow.pro lets you transfer funds between different account balances depending 
 
 For how long each transfer takes and how to track it, see [Understanding Transfers on Yellow.pro](understanding-transfers.md).
 
-![Transferring funds between accounts on Yellow.pro](../.gitbook/assets/transfer-flow.gif)
-
 {% tabs %}
 {% tab title="Google Sign-in" %}
 ### Account Balance → Trading Account (`Spot Account`)
@@ -29,6 +27,8 @@ For how long each transfer takes and how to track it, see [Understanding Transfe
 2. Click **Transfer**.
 3. Select the asset and amount.
 4. Confirm the transfer.
+
+<figure><img src="../.gitbook/assets/Transfer-acc-balance-To-Trading-account.gif" alt=""><figcaption><p>Account Balance To Trading Account Transfer</p></figcaption></figure>
 
 The window shows **From:** Account Balance (`Yellow Wallet`) → **To:** Trading Account (`Spot Account`). This is a blockchain-based transfer and may take time depending on network conditions.
 
@@ -42,6 +42,8 @@ The window shows **From:** Account Balance (`Yellow Wallet`) → **To:** Trading
 4. Select the asset and amount.
 5. Confirm the transfer.
 
+<figure><img src="../.gitbook/assets/transfer-perp-to-spot.gif" alt=""><figcaption><p>Perpetual Account -> Spot Account -> Account Balance Transfer</p></figcaption></figure>
+
 This is also a blockchain-based transfer and may take time.
 
 ### Trading Account (`Spot Account`) ↔ Perpetual Account
@@ -53,6 +55,8 @@ This is also a blockchain-based transfer and may take time.
 3. Select the asset and amount.
 4. Confirm the transfer.
 
+<figure><img src="../.gitbook/assets/spot-to-perp-transfer.gif" alt=""><figcaption><p>Transfer Between Trading (Spot) and Perpetual Account</p></figcaption></figure>
+
 This is an internal platform transfer and normally reflects instantly.
 {% endtab %}
 
@@ -63,6 +67,8 @@ External wallet users do not use Account Balance (`Yellow Wallet`). The only ava
 2. Click **Transfer**.
 3. Select the asset and amount.
 4. Confirm the transfer.
+
+<figure><img src="../.gitbook/assets/spot-to-perp-transfer.gif" alt=""><figcaption><p>Trading (Spot Account) To Perpetual Account Transfer</p></figcaption></figure>
 
 This transfer is internal and normally completes instantly.
 {% endtab %}

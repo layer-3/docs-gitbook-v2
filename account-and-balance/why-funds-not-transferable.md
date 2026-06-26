@@ -1,8 +1,8 @@
 ---
-icon: lock
 description: >-
   Common reasons funds may appear in your balance but can't be transferred or
   withdrawn — and what to check before contacting support.
+icon: lock
 ---
 
 # Why Funds May Not Be Transferable
@@ -21,6 +21,8 @@ For how balances work, see [Understanding Your Balances](understanding-your-bala
 
 If you have active Spot trading orders, part of your balance may be locked for those orders. Locked funds cannot be transferred, withdrawn, or used elsewhere until the order is cancelled or completed.
 
+<figure><img src="../.gitbook/assets/spot-in-order-balance.png" alt=""><figcaption><p>Locked Funds In Spot Orders</p></figcaption></figure>
+
 **To make the funds transferable:**
 
 1. Cancel the active order from the Spot trading page.
@@ -30,6 +32,8 @@ If you have active Spot trading orders, part of your balance may be locked for t
 ## Funds Locked as Perpetual Margin
 
 Funds being used as margin for perpetual positions are not available for transfer or withdrawal. This includes active perpetual positions that require margin, and margin committed to open perpetual orders (shown as **In Orders**).
+
+<figure><img src="../.gitbook/assets/perp-in-order-balance.png" alt=""><figcaption><p>Locked Funds In Perpetual Orders</p></figcaption></figure>
 
 **To release the funds:**
 
@@ -58,13 +62,15 @@ Sometimes funds are available but stored in a different balance than expected. C
 
 * Funds in the Perpetual Account cannot be withdrawn directly.
 * Funds in Account Balance (`Yellow Wallet`) cannot be used for Spot trading.
-* Funds in the Trading Account (`Spot Account`) cannot be withdrawn directly by Google Sign-in users.
+* Funds in the Trading Account (`Spot Account`) cannot be withdrawn directly for Google Sign-in users.
 
 **To fix this:** make sure the funds are in the correct account before attempting the next action. Use the Transfer feature to move them — see [How to Transfer Funds Between Accounts](transfer-funds-between-accounts.md).
 
 ## Minimum Withdrawal Requirements
 
 Each asset has a minimum withdrawal amount. Withdrawals below the minimum cannot be initiated, and the withdrawal option may remain unavailable if your available balance is below the required minimum. For minimum amounts by asset, see the [How to Withdraw](../deposits-and-withdrawals/how-to-withdraw.md) guide.
+
+<figure><img src="../.gitbook/assets/minimum-balance-wd.png" alt=""><figcaption><p>Minimum Amount For Withdrawal</p></figcaption></figure>
 
 ## Summary
 

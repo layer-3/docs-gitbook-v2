@@ -1,8 +1,8 @@
 ---
-icon: arrow-right-arrow-left
 description: >-
   Why some transfers are instant and others take time, how to check transfer
   status, and what to do if a transfer stays pending.
+icon: arrow-right-arrow-left
 ---
 
 # Understanding Transfers on Yellow.pro
@@ -28,18 +28,19 @@ Blockchain-based transfers (Account Balance ↔ Trading Account) must wait for b
 
 You can track your transfers in two ways:
 
-1. **Transfer page** (`yellow.pro/assets/deposit/transfer`) — shows recent transfers and their current status (Pending or Completed).
-2. **Transaction history** (`yellow.pro/assets/history`) — shows complete transfer history, displays the TxID once the blockchain transaction is submitted, and shows the final completion status.
+* **Transfer page** (`yellow.pro/assets/deposit/transfer`) — shows recent transfers and their current status (Pending or Completed).
+
+<figure><img src="../.gitbook/assets/recent-transfers.png" alt=""><figcaption><p>Recent Transfers Records</p></figcaption></figure>
+
+* **Transfer history** (`yellow.pro/assets/history`) — shows complete transfer history, displays the TxID once the blockchain transaction is submitted, and shows the final completion status.
+
+<figure><img src="../.gitbook/assets/transfer-history.png" alt=""><figcaption><p>Transfer History</p></figcaption></figure>
 
 For blockchain-based transfers, the TxID becomes visible once the transaction is submitted. You can use it to track progress on a blockchain explorer.
 
 ## Understanding Transfer Statuses
 
-| Status | Meaning |
-| --- | --- |
-| **Pending** | Transfer is being processed on the blockchain. This is normal for Account Balance ↔ Trading Account transfers. |
-| **Completed** | Transfer finished successfully. Funds are now in the destination account. |
-| **Failed** | Transfer could not be completed. Funds remain in the source account. |
+<table><thead><tr><th width="150.4296875">Status</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Pending</strong></td><td>Transfer is being processed on the blockchain. This is normal for Account Balance ↔ Trading Account transfers.</td></tr><tr><td><strong>Completed</strong></td><td>Transfer finished successfully. Funds are now in the destination account.</td></tr><tr><td><strong>Failed</strong></td><td>Transfer could not be completed. Funds remain in the source account.</td></tr></tbody></table>
 
 For blockchain-based transfers, "Pending" can last anywhere from a few minutes to several hours depending on network conditions.
 

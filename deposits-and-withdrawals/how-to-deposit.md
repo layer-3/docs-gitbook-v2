@@ -1,15 +1,13 @@
 ---
-icon: arrow-down-to-line
 description: >-
   How to deposit funds on Yellow.pro — the direct flow for external wallets and
   the two-step flow for Google Sign-in accounts.
+icon: arrow-down-to-line
 ---
 
 # How to Deposit
 
 How you deposit depends on how you signed in. Use the tab that matches your account type. For the supported network, assets, and confirmation requirements, see [Supported Networks, Assets & Limits](supported-networks-assets-limits.md).
-
-![Depositing funds on Yellow.pro](../.gitbook/assets/deposit-flow.gif)
 
 {% tabs %}
 {% tab title="External Wallet" %}
@@ -22,6 +20,8 @@ Deposits using an external wallet send funds **directly into your Trading Accoun
 * Only the Ethereum network is supported.
 * ERC-20 token deposits may require both an **Approval** and a **Deposit** transaction (see below).
 * All deposits require **15 blockchain confirmations** before being credited.
+
+<figure><img src="../.gitbook/assets/deposit-EOA.gif" alt=""><figcaption><p>External Wallet Deposit</p></figcaption></figure>
 
 **Step 1 — Open the Deposit page**
 
@@ -59,6 +59,8 @@ With Google Sign-in, Yellow.pro creates a Yellow Wallet for you. Deposits arrive
 4. Send funds from your external wallet or exchange to that address.
 5. Wait for the transaction to confirm (15 blockchain confirmations).
 
+<figure><img src="../.gitbook/assets/deposit-account-balance.png" alt=""><figcaption><p>Deposit To Account Balance (Gmail Sign-in)</p></figcaption></figure>
+
 Once confirmed, your funds appear under **Account Balance** on the Assets page.
 
 {% hint style="warning" %}
@@ -67,12 +69,16 @@ Always confirm the network shown on Yellow.pro matches the network you're sendin
 
 **Step 2 — Move funds to your Trading Account**
 
+<figure><img src="../.gitbook/assets/Transfer-acc-balance-To-Trading-account.gif" alt=""><figcaption><p>Account Balance To Trading (Spot) Account Transfer</p></figcaption></figure>
+
 1. Open `yellow.pro/assets`.
 2. Click **Transfer**.
 3. Select **Account Balance** as the source and **Trading Account (`Spot Account`)** as the destination.
 4. Choose the asset and amount, then confirm.
 
 Once completed, your funds are available for trading. **To trade Perpetuals,** transfer again from Trading Account → Perpetual Account (internal, instant).
+
+<figure><img src="../.gitbook/assets/spot-to-perp-transfer.gif" alt=""><figcaption><p>Trading (Spot) Account To Perpetual Account Transfer</p></figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
@@ -80,12 +86,12 @@ Once completed, your funds are available for trading. **To trade Perpetuals,** t
 
 When depositing ERC-20 tokens such as USDT or WBTC from an external wallet, you may be asked for two separate wallet confirmations. They serve different purposes:
 
-| | Approval | Deposit |
-| --- | --- | --- |
-| Purpose | Grants token access permission | Transfers funds into Trading Account |
-| Do funds move? | No | Yes |
-| Always required? | Only if no active approval exists | Yes |
-| Deposit completed after this step? | No | Yes |
+|                                    | Approval                          | Deposit                              |
+| ---------------------------------- | --------------------------------- | ------------------------------------ |
+| Purpose                            | Grants token access permission    | Transfers funds into Trading Account |
+| Do funds move?                     | No                                | Yes                                  |
+| Always required?                   | Only if no active approval exists | Yes                                  |
+| Deposit completed after this step? | No                                | Yes                                  |
 
 * If only the **Approval** is completed, your funds stay in your wallet — return to the Deposit page and complete the **Deposit** transaction.
 * If you've previously approved a token and the approval is still active, the Approval step is skipped.

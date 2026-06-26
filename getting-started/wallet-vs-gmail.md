@@ -33,7 +33,7 @@ Deposits go directly into the Trading Account. If you want to use funds for Perp
 
 **Withdrawal flow**
 
-`Trading Account ← Perpetual Account` (if needed) `→ External Wallet`
+`Perpetual Account → Trading Account → External Wallet` &#x20;
 
 If funds are currently inside the Perpetual Account, they must first be transferred back to the Trading Account before withdrawal.
 
@@ -46,7 +46,9 @@ If funds are currently inside the Perpetual Account, they must first be transfer
 
 `Trading Account ↔ Perpetual Account`
 
-Transfers between the Trading Account and Perpetual Account are internal platform transfers and normally reflect instantly.
+Transfers between the Trading Account and Perpetual Account are internal platform transfers and normally reflect instantly.&#x20;
+
+<figure><img src="../.gitbook/assets/spot-to-perp-transfer.gif" alt=""><figcaption><p>Spot Account To Perpetual Account Transfer</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="Google Sign-in" %}
@@ -65,6 +67,8 @@ After depositing, funds must first be transferred from Account Balance to the Tr
 5. Wait for on-chain execution.
 6. Once in the Trading Account, you can trade or transfer to the Perpetual Account.
 
+<figure><img src="../.gitbook/assets/Transfer-acc-balance-To-Trading-account.gif" alt=""><figcaption><p>Account Balance to Trading Account Transfer</p></figcaption></figure>
+
 **Withdrawal flow**
 
 `Perpetual Account → Trading Account → Account Balance (Yellow Wallet) → External Wallet`
@@ -76,14 +80,16 @@ Withdrawals can only be processed through Account Balance. You must manually ent
 3. Go to the Withdrawal page.
 4. Enter the recipient wallet address (can be any external wallet).
 5. Select the asset and amount.
-6. Confirm the withdrawal.
+6. Confirm the withdrawal.&#x20;
 
 **Transfer flow**
+
+<figure><img src="../.gitbook/assets/transfer-perp-to-spot.gif" alt=""><figcaption><p>Perp Account -> Spot (Trading) Account To Account Balance Transfer</p></figcaption></figure>
 
 `Account Balance ↔ Trading Account` and `Trading Account ↔ Perpetual Account`
 
 * Transfers between Account Balance and the Trading Account are processed on-chain and may take additional time depending on blockchain conditions.
-* Transfers between the Trading Account and Perpetual Account are internal and normally reflect instantly.
+* Transfers between the Trading Account and Perpetual Account are internal and normally reflect instantly. <br>
 
 {% hint style="info" %}
 Your Account Balance (Yellow Wallet) is also accessible on Yellow.com. Once funds reach your Account Balance, you have full control through either Yellow.pro or Yellow.com.

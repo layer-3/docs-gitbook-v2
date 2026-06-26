@@ -31,6 +31,8 @@ Go to [yellow.pro](https://yellow.pro) and connect using one of these methods:
 * WalletConnect (supports 560+ wallets)
 * Google Sign-in
 
+<figure><img src="../.gitbook/assets/connect-walletconnect.gif" alt=""><figcaption></figcaption></figure>
+
 **If you connect an external wallet,** Yellow.pro uses that wallet directly for deposits and trading.
 
 **If you sign in with Google,** Yellow.pro automatically creates a Yellow Wallet linked to your account, so you can use the platform without manually connecting a wallet.
@@ -45,6 +47,8 @@ Funding works differently depending on your account type:
 
 * **External wallet users** — Deposits go directly from your connected wallet into your Trading Account (`Spot Account`).
 * **Google Sign-in users** — Deposits first arrive in your Account Balance (`Yellow Wallet`), then must be transferred to your Trading Account (`Spot Account`) before trading.
+
+<figure><img src="../.gitbook/assets/deposit-EOA.gif" alt=""><figcaption></figcaption></figure>
 
 For detailed instructions, see [How to Deposit](../deposits-and-withdrawals/how-to-deposit.md).
 {% endstep %}
@@ -61,6 +65,8 @@ Both account types may need to move funds between balances.
 {% hint style="warning" %}
 **Perpetual trading currently uses only USDT as collateral.** To open perpetual positions, transfer USDT into your Perpetual Account.
 {% endhint %}
+
+<figure><img src="../.gitbook/assets/spot-to-perp-transfer.gif" alt=""><figcaption></figcaption></figure>
 
 For complete instructions, see [How to Transfer Funds Between Accounts](../account-and-balance/transfer-funds-between-accounts.md).
 {% endstep %}
@@ -82,6 +88,8 @@ Placed orders appear in **Open Orders** until they are completed or cancelled. P
 ### Withdraw your assets
 
 Withdrawal flows depend on your account type. For complete instructions, see [How to Withdraw](../deposits-and-withdrawals/how-to-withdraw.md).
+
+<figure><img src="../.gitbook/assets/wd-external-wallet.gif" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 
@@ -92,7 +100,7 @@ Withdrawal flows depend on your account type. For complete instructions, see [Ho
 * Account Balance (`Yellow Wallet`) ↔ Trading Account (`Spot Account`) transfers are processed on-chain.
 * Funds locked in open orders or active positions are not transferable.
 * Blockchain transactions cannot be reversed once completed.
-* Withdrawals and deposits are only possible to the connected wallet used to authorise to the platform.&#x20;
+* Withdrawals and deposits are only possible to the connected wallet used to authorise to the platform.
 * Always verify the recipient wallet address before withdrawing from Account Balance (`Yellow Wallet`).
 
 {% hint style="danger" %}

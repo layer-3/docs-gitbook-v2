@@ -1,8 +1,8 @@
 ---
-icon: coins
 description: >-
   How Yellow.pro's balance areas work — Account Balance, Trading Account, and
   Perpetual Account — and how funds flow between them.
+icon: coins
 ---
 
 # Understanding Your Balances
@@ -34,6 +34,8 @@ Funds in Account Balance (`Yellow Wallet`) cannot be used directly for trading. 
 
 **What it is:** The balance where trading takes place. For Google Sign-in users, funds arrive here only after transferring from Account Balance (`Yellow Wallet`). For external wallet users, deposits arrive directly here.
 
+<figure><img src="../.gitbook/assets/spot-balance.png" alt=""><figcaption><p>Trading (Spot) Account Balance</p></figcaption></figure>
+
 **What you can do with it:**
 
 * Place trades on Spot markets
@@ -44,6 +46,8 @@ Funds in Account Balance (`Yellow Wallet`) cannot be used directly for trading. 
 ## Perpetual Account
 
 **What it is:** A separate balance used only for perpetual futures trading. Funds must be transferred here manually before they can be used for perpetual positions.
+
+<figure><img src="../.gitbook/assets/perp-balance.png" alt=""><figcaption><p>Perpetual Account Balance</p></figcaption></figure>
 
 **What you can do with it:**
 
@@ -84,15 +88,15 @@ How a transfer behaves depends on which balances are involved: **Account Balance
 
 ## Quick Comparison: Google Sign-in vs External Wallet
 
-| Feature | Google Sign-in Users | External Wallet Users |
-| --- | --- | --- |
-| Account Balance (`Yellow Wallet`) used? | Yes (required) | No |
-| Deposits arrive in | Account Balance (`Yellow Wallet`) | Trading Account (`Spot Account`) |
-| Extra transfer needed before trading? | Yes (Account Balance → Trading Account) | No |
-| Withdrawal process | Must transfer to Account Balance first | Direct from Trading Account |
-| Account Balance ↔ Trading Account transfers | Blockchain-based, not instant | Not applicable |
-| Trading Account ↔ Perpetual Account transfers | Instant, internal | Instant, internal |
-| Can withdraw directly from Perpetual Account? | No | No |
+| Feature                                       | Google Sign-in Users                    | External Wallet Users            |
+| --------------------------------------------- | --------------------------------------- | -------------------------------- |
+| Account Balance (`Yellow Wallet`) used?       | Yes (required)                          | No                               |
+| Deposits arrive in                            | Account Balance (`Yellow Wallet`)       | Trading Account (`Spot Account`) |
+| Extra transfer needed before trading?         | Yes (Account Balance → Trading Account) | No                               |
+| Withdrawal process                            | Must transfer to Account Balance first  | Direct from Trading Account      |
+| Account Balance ↔ Trading Account transfers   | Blockchain-based, not instant           | Not applicable                   |
+| Trading Account ↔ Perpetual Account transfers | Instant, internal                       | Instant, internal                |
+| Can withdraw directly from Perpetual Account? | No                                      | No                               |
 
 ## Important Things to Know
 

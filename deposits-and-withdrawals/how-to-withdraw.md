@@ -1,8 +1,8 @@
 ---
-icon: arrow-up-from-line
 description: >-
   How to withdraw funds on Yellow.pro — directly from your Trading Account
   (external wallet) or via Account Balance (Google Sign-in).
+icon: arrow-up-from-line
 ---
 
 # How to Withdraw
@@ -13,13 +13,11 @@ How you withdraw depends on how you signed in. Use the tab that matches your acc
 Before withdrawing, review [Supported Networks, Assets & Limits](supported-networks-assets-limits.md) for the supported network, minimum amounts, network fees, and the rule that **withdrawals are final and cannot be reversed**.
 {% endhint %}
 
-![Withdrawing funds on Yellow.pro](../.gitbook/assets/withdraw-flow.gif)
-
 {% tabs %}
 {% tab title="External Wallet" %}
 External wallet users withdraw funds **directly from the Trading Account (`Spot Account`)** to their connected wallet. No Account Balance step is involved.
 
-![Withdrawing to an external wallet on Yellow.pro](../.gitbook/assets/withdraw-eoa-flow.gif)
+![Withdrawal via External Wallet](../.gitbook/assets/wd-external-wallet.gif)
 
 **Prerequisites**
 
@@ -56,6 +54,8 @@ Google account users withdraw from their **Account Balance (`Yellow Wallet`)**. 
 1. **Perpetual → Spot:** open `yellow.pro/assets/perps`, click **Transfer**, move Perpetual Account → Spot Account (instant).
 2. **Spot → Account Balance:** open `yellow.pro/assets`, click **Transfer**, move Trading Account (`Spot Account`) → Account Balance (`Yellow Wallet`) (on-chain, may take time). Wait for it to complete.
 
+<figure><img src="../.gitbook/assets/transfer-perp-to-spot.gif" alt=""><figcaption><p>Perpetual Account To Trading (Spot) Account To Account Balance Transfer</p></figcaption></figure>
+
 **Steps**
 
 1. Open `yellow.pro/assets/withdraw`.
@@ -64,6 +64,8 @@ Google account users withdraw from their **Account Balance (`Yellow Wallet`)**. 
 4. Enter the amount.
 5. Review the estimated network fee and final amount received.
 6. Click **Withdraw** to submit.
+
+<figure><img src="../.gitbook/assets/withdraw-google-signin.gif" alt=""><figcaption><p>Withdraw To External Wallet From Account Balance</p></figcaption></figure>
 
 {% hint style="danger" %}
 Your Account Balance uses smart wallet abstraction. Some receiving platforms don't automatically detect smart wallet balances. Verify the receiving platform is compatible with Ethereum smart contracts before withdrawing.

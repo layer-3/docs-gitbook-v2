@@ -30,7 +30,7 @@ Select the wallet you want to use. Most users connect through MetaMask, Rabby, P
 
 If your wallet is not directly shown, use **WalletConnect** to search from 560+ supported wallets.
 
-![Choosing a login method](../.gitbook/assets/connect-wallet-login.gif)
+![Connect via External Wallet](../.gitbook/assets/connect-wallet-external.gif)
 {% endstep %}
 
 {% step %}
@@ -74,6 +74,19 @@ You can now fund your account and start trading.
 {% endstep %}
 {% endstepper %}
 
+## Signing in with Google
+
+Google Sign-In option lets you create a Yellow wallet using your Gmail account.
+
+1. Click **Connect** in the top-right corner.
+2. Click **Login with Google**, below the wallet list.
+3. Choose your Google account from the picker.
+4. Approve the sign-in.
+
+<figure><img src="../.gitbook/assets/google-signin-connect.gif" alt=""><figcaption><p>Connect via Google Account</p></figcaption></figure>
+
+Once signed in, the Connect button is replaced with your balance display, and Deposit and trading features become available.
+
 ## WalletConnect Users
 
 WalletConnect supports hundreds of wallets across desktop and mobile devices. A typical WalletConnect flow:
@@ -83,6 +96,8 @@ WalletConnect supports hundreds of wallets across desktop and mobile devices. A 
 3. Scan the QR code or open the wallet app.
 4. Approve the connection.
 5. Sign the authentication message.
+
+<figure><img src="../.gitbook/assets/connect-WalletConnect.gif" alt=""><figcaption><p>Connect via WalletConnect</p></figcaption></figure>
 
 If your wallet browser extension is not installed, the platform may display **Not Detected** along with download options, mobile app links, or browser extension links.
 
@@ -144,7 +159,7 @@ To disconnect from Yellow:
 
 You don't need to sign any transaction to disconnect from the platform.
 
-![Disconnecting from Yellow.pro](../.gitbook/assets/connect-wallet-disconnect.gif)
+<figure><img src="/broken/files/vpQiyLjNWxdjnBZzgeR0" alt=""><figcaption></figcaption></figure>
 
 ## Important Things to Know
 
