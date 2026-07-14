@@ -93,3 +93,9 @@
 ## Internal
 
 * [Media Checklist](MEDIA-CHECKLIST.md)
+
+## Competitions and Rewards
+
+* [Everything About Competitions](competitions-and-rewards/everything-about-competitions.md)
+* [Campaign Hub](competitions-and-rewards/campaign-hub/README.md)
+  * [Yellow Perps Race (Edition II)](competitions-and-rewards/campaign-hub/yellow-perps-race-edition-ii.md)
