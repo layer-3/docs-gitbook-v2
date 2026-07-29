@@ -31,7 +31,7 @@ Monthly KPIs reset at the start of each calendar month. To review activity from 
 
 ## Risk Snapshot
 
-Alongside your perpetual overview, the page shows your **cross-margin ratio** and **maintenance margin** so you can see how close you are to liquidation _before_ it happens. Watching these two figures is the simplest way to stay ahead of margin risk.
+Alongside your perpetual overview, the page shows your **cross-margin ratio** and **maintenance margin** so you can see how close you are to liquidation before it happens. Watching these two figures is the simplest way to stay ahead of margin risk.
 
 For a full explanation of how these values are calculated, see [Cross-Margin Risk & ADL](../perpetual-trading/risk-and-liquidation/cross-margin-risk-and-adl.md).
 
