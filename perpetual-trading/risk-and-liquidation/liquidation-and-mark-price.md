@@ -1,8 +1,8 @@
 ---
-icon: fire
 description: >-
   What triggers liquidation on Yellow.pro, the liquidation process and price,
   and why the mark price (not the last traded price) determines it.
+icon: fire
 ---
 
 # Liquidation & Mark Price
@@ -37,6 +37,40 @@ To protect you from brief price wicks, liquidation is evaluated on the **worst-c
 
 ![A liquidation entry in trade history](../../.gitbook/assets/perp-liquidation-history.png)
 
+When a position breaches its maintenance margin, Yellow.pro doesn't immediately seize the whole thing. It first attempts a **graduated reduction** — closing your position in steps — to preserve as much of your capital as possible. Full takeover only happens if these steps aren't enough.
+
+Here's how the smart-liquidation engine works:
+
+{% stepper %}
+{% step %}
+## Partial close at bankruptcy price
+
+Instead of seizing the entire position at once, the engine places a **partial close order at the bankruptcy price**, reducing your position size in steps.
+{% endstep %}
+
+{% step %}
+## Tier-aware step sizing
+
+The reduction amount is sized according to the position's **risk tier**, so larger positions reduce in proportionally appropriate increments.
+{% endstep %}
+
+{% step %}
+## Re-check after each step
+
+After each partial close, the engine re-evaluates whether full liquidation is still necessary. **If your margin is restored, the position survives** at a smaller size.
+{% endstep %}
+
+{% step %}
+## Minimum-lot protection
+
+Reduction steps respect the market's minimum order size. If the default step is too small to trade, the engine automatically escalates to a tradeable size.
+{% endstep %}
+{% endstepper %}
+
+{% hint style="info" %}
+Tiered reduction is designed to give your position the best chance of surviving a margin breach at a smaller size. It happens automatically — there's nothing to configure — but the best protection is still to manage margin and leverage before the maintenance level is reached.
+{% endhint %}
+
 ## Liquidation Price
 
 Your **Liquidation Price** is the estimated Mark Price at which your account would be liquidated — the price at which your equity falls to the maintenance margin level. It's shown in the positions panel. In cross margin it is **not fixed**: it moves with your unrealized PnL, positions you open or close, and deposits or withdrawals.
@@ -48,7 +82,7 @@ Long:  Liquidation Price = (Amount × Entry − B) / (Amount × (1 − MMR))
 Short: Liquidation Price = (Amount × Entry + B) / (Amount × (1 + MMR))
 ```
 
-In practice the engine also folds in the unrealized PnL and maintenance margin of your *other* open positions, since cross margin shares one collateral pool. You don't need to compute this by hand — the platform displays your live liquidation price — but the formula shows what moves it.
+In practice the engine also folds in the unrealized PnL and maintenance margin of your _other_ open positions, since cross margin shares one collateral pool. You don't need to compute this by hand — the platform displays your live liquidation price — but the formula shows what moves it.
 
 <details>
 
@@ -64,7 +98,7 @@ Your liquidation price is about **40,201**. Adding margin lowers it; opening mor
 
 ## Bankruptcy Price
 
-The **Bankruptcy Price** is the Mark Price at which your account equity reaches **zero**. It sits *beyond* your liquidation price (lower for a long, higher for a short) — liquidation is triggered first, leaving a thin buffer before bankruptcy.
+The **Bankruptcy Price** is the Mark Price at which your account equity reaches **zero**. It sits _beyond_ your liquidation price (lower for a long, higher for a short) — liquidation is triggered first, leaving a thin buffer before bankruptcy.
 
 ```
 Long:  Bankruptcy Price = Entry − (Account Equity / Position Size)

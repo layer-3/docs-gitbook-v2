@@ -1,13 +1,13 @@
 ---
-icon: list-check
 description: >-
   Market and limit orders, plus conditional orders (stop market and stop limit)
   on Yellow.pro — how each works and when to use it.
+icon: list-check
 ---
 
 # Order Types
 
-Yellow.pro supports **market** and **limit** orders, plus **conditional (stop) orders** that activate at a trigger price. The same order types and [Time in Force](#time-in-force-tif) options apply to both **Spot and Perpetual** markets (examples below use spot pairs). Understanding the difference helps you make better decisions and avoid unexpected outcomes.
+Yellow.pro supports **market** and **limit** orders, plus **conditional (stop) orders** that activate at a trigger price. The same order types and [Time in Force](order-types.md#time-in-force-tif) options apply to both **Spot and Perpetual** markets (examples below use spot pairs). Understanding the difference helps you make better decisions and avoid unexpected outcomes.
 
 ## Market Order
 
@@ -33,13 +33,13 @@ If your limit price matches existing orders already in the book, the order may f
 
 ### Market vs Limit — at a glance
 
-| | Market Order | Limit Order |
-| --- | --- | --- |
-| Execution speed | Immediate | When price is matched |
-| Price control | None | Full |
-| Slippage risk | Yes | No (fills at your price or better) |
-| Guaranteed fill | Very likely | Not guaranteed |
-| Acts as | Always taker | Maker (if not filled immediately) or Taker |
+|                 | Market Order | Limit Order                                |
+| --------------- | ------------ | ------------------------------------------ |
+| Execution speed | Immediate    | When price is matched                      |
+| Price control   | None         | Full                                       |
+| Slippage risk   | Yes          | No (fills at your price or better)         |
+| Guaranteed fill | Very likely  | Not guaranteed                             |
+| Acts as         | Always taker | Maker (if not filled immediately) or Taker |
 
 ## Conditional Orders (Stop Market & Stop Limit)
 
@@ -65,13 +65,13 @@ Triggers at your trigger price, then submits a **limit order** at your specified
 
 ### Stop Market vs Stop Limit
 
-| | Stop Market | Stop Limit |
-| --- | --- | --- |
-| After trigger | Submits a market order | Submits a limit order |
-| Execution guarantee | High | Not guaranteed |
-| Price control after trigger | None | Yes |
-| Risk | Gap / slippage | Order may not fill |
-| Best for | Ensuring exit | Controlling worst price |
+|                             | Stop Market            | Stop Limit              |
+| --------------------------- | ---------------------- | ----------------------- |
+| After trigger               | Submits a market order | Submits a limit order   |
+| Execution guarantee         | High                   | Not guaranteed          |
+| Price control after trigger | None                   | Yes                     |
+| Risk                        | Gap / slippage         | Order may not fill      |
+| Best for                    | Ensuring exit          | Controlling worst price |
 
 {% hint style="info" %}
 Take Profit and Stop Loss must currently be created **manually** through the order form — they are not automatically linked to an existing position or order. After placing a TP/SL order, verify the trigger price, the order side, and that your available balance covers the order if it activates.
@@ -83,11 +83,11 @@ Take Profit and Stop Loss must currently be created **manually** through the ord
 
 **Time in Force** controls how long an order stays active. Pick it from the **TIF** dropdown in the order form — it applies to both Spot and Perpetual orders.
 
-| TIF | Name | Behaviour |
-| --- | --- | --- |
+| TIF     | Name                | Behaviour                                                                              |
+| ------- | ------------------- | -------------------------------------------------------------------------------------- |
 | **GTC** | Good 'Til Cancelled | Rests in the book until it fully fills or you cancel it. **Default for limit orders.** |
-| **IOC** | Immediate Or Cancel | Fills as much as possible right away; any unfilled remainder is cancelled. |
-| **FOK** | Fill Or Kill | Must fill **completely and immediately**, or the entire order is cancelled. |
+| **IOC** | Immediate Or Cancel | Fills as much as possible right away; any unfilled remainder is cancelled.             |
+| **FOK** | Fill Or Kill        | Must fill **completely and immediately**, or the entire order is cancelled.            |
 
 **Market orders are always IOC** — they execute immediately against available liquidity and cancel any unfilled remainder. The TIF selector applies to limit (and limit-style) orders, where **GTC is the default**.
 
@@ -99,6 +99,22 @@ Your order type affects whether you are a **maker** or a **taker**:
 * **Maker** — your order adds liquidity to the book and waits.
 
 See [Fees](../fees/trading-fees.md) for current maker and taker rates.
+
+## Post only Orders
+
+A **post-only** order guarantees you are always a **maker** — and pay maker fees. It's designed for traders who want to add liquidity to the book and never cross the spread.
+
+* **Always a maker:** if the order would match against an order already resting in the book, it is **rejected** instead of filling. It can only rest as passive liquidity, so you never pay the taker fee.
+* **Spot and Perpetual:** post-only behaves the same way on both markets — submit, rest, and fill as a maker, or get rejected.
+* **Requires a limit price:** post-only always needs a limit price. There is no "market post-only", because a market order is inherently a taker order.
+
+**When to use:** you want to provide liquidity at a specific price and protect your maker-fee rate, and you'd rather have the order rejected than accidentally pay the taker fee.
+
+{% hint style="info" %}
+If your post-only order is rejected, it means your limit price would have matched immediately against the book. Adjust the price so it rests passively (above the best ask for a sell, below the best bid for a buy) and resubmit.
+{% endhint %}
+
+* **Post-only** — guarantees maker status by rejecting any order that would fill immediately. See [Post-Only Order](order-types.md#post-only-order) above.
 
 ## Related Articles
 

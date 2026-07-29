@@ -21,6 +21,12 @@
 * [Why Funds May Not Be Transferable](account-and-balance/why-funds-not-transferable.md)
 * [FAQ](account-and-balance/faq.md)
 
+## PORTFOLIO
+
+* [Overview](portfolio/overview.md)
+* [Portfolio Overview](portfolio/portfolio-overview.md)
+* [Position History](portfolio/position-history.md)
+
 ## Deposits & Withdrawals
 
 * [Overview](deposits-and-withdrawals/overview.md)

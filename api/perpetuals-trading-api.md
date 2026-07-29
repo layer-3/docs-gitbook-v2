@@ -1,6 +1,6 @@
 ---
+description: 'Perpetuals API: positions, orders, leverage, margin, funding, and history.'
 icon: chart-line
-description: "Perpetuals API: positions, orders, leverage, margin, funding, and history."
 ---
 
 # Perpetuals Trading API
@@ -16,7 +16,7 @@ Retrieve exchange information for perpetuals markets including available markets
 {% endhint %}
 
 {% hint style="warning" %}
-**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /perpetual/account/market-fee-rate`](#get-perpetual-account-market-fee-rate).
+**`maker_fee_rate` and `taker_fee_rate` here are outdated.** The values returned in `exchangeInfo` are static, indicative defaults and do **not** reflect the fees actually applied to your account (fee tiers, promotions, etc.). For the authoritative, account-specific rates always use [`GET /perpetual/account/market-fee-rate`](perpetuals-trading-api.md#get-perpetual-account-market-fee-rate).
 {% endhint %}
 
 **Response**:
@@ -54,26 +54,26 @@ Retrieve exchange information for perpetuals markets including available markets
 
 **Response Fields**:
 
-| Field                                | Type           | Description                                                                                                                                                   |
-| ------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `timezone`                           | string         | Exchange timezone                                                                                                                                             |
-| `server_time`                        | integer        | Current server timestamp in milliseconds                                                                                                                      |
-| `symbols`                            | array          | Array of available perpetuals markets                                                                                                                         |
-| `symbols[].symbol`                   | string         | Trading symbol name (e.g., "BTCYTEST.USD-PERP")                                                                                                               |
-| `symbols[].status`                   | string         | Market status (e.g., "active")                                                                                                                                |
-| `symbols[].base_asset_name`          | string         | Display name for base asset                                                                                                                                   |
-| `symbols[].base_asset`               | string         | Base asset symbol (e.g., "BTC")                                                                                                                               |
-| `symbols[].quote_asset_name`         | string         | Display name for quote asset                                                                                                                                  |
-| `symbols[].quote_asset`              | string         | Quote asset symbol (e.g., "USD")                                                                                                                              |
-| `symbols[].amount_precision`         | integer        | Decimal precision for amount (base asset)                                                                                                                     |
-| `symbols[].price_precision`          | integer        | Decimal precision for price (quote asset)                                                                                                                     |
-| `symbols[].amount_display_precision` | integer        | Display precision for amount in UI                                                                                                                            |
-| `symbols[].price_display_precision`  | integer        | Display precision for price in UI                                                                                                                             |
-| `symbols[].maker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](#get-perpetual-account-market-fee-rate). |
-| `symbols[].taker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](#get-perpetual-account-market-fee-rate). |
-| `symbols[].max_allowed_leverage`     | decimal string | Max allowed leverage (e.g., "100")                                                                                                                            |
-| `symbols[].maintenance_margin_rate`  | decimal string | Maintenance margin rate (MMR) for this market (e.g., `"0.007"` = 0.7%). Tiered maintenance on positions may still compute `maintenance_margin` from brackets. |
-| `symbols[].filters`                  | array          | Trading rules (PRICE\_FILTER, LOT\_SIZE, MIN\_NOTIONAL, DEPTH\_MERGE)                                                                                         |
+| Field                                | Type           | Description                                                                                                                                                                                      |
+| ------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `timezone`                           | string         | Exchange timezone                                                                                                                                                                                |
+| `server_time`                        | integer        | Current server timestamp in milliseconds                                                                                                                                                         |
+| `symbols`                            | array          | Array of available perpetuals markets                                                                                                                                                            |
+| `symbols[].symbol`                   | string         | Trading symbol name (e.g., "BTCYTEST.USD-PERP")                                                                                                                                                  |
+| `symbols[].status`                   | string         | Market status (e.g., "active")                                                                                                                                                                   |
+| `symbols[].base_asset_name`          | string         | Display name for base asset                                                                                                                                                                      |
+| `symbols[].base_asset`               | string         | Base asset symbol (e.g., "BTC")                                                                                                                                                                  |
+| `symbols[].quote_asset_name`         | string         | Display name for quote asset                                                                                                                                                                     |
+| `symbols[].quote_asset`              | string         | Quote asset symbol (e.g., "USD")                                                                                                                                                                 |
+| `symbols[].amount_precision`         | integer        | Decimal precision for amount (base asset)                                                                                                                                                        |
+| `symbols[].price_precision`          | integer        | Decimal precision for price (quote asset)                                                                                                                                                        |
+| `symbols[].amount_display_precision` | integer        | Display precision for amount in UI                                                                                                                                                               |
+| `symbols[].price_display_precision`  | integer        | Display precision for price in UI                                                                                                                                                                |
+| `symbols[].maker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](perpetuals-trading-api.md#get-perpetual-account-market-fee-rate). |
+| `symbols[].taker_fee_rate`           | decimal string | ⚠️ **Outdated** — static indicative default, not your account's effective rate. Use [`GET /perpetual/account/market-fee-rate`](perpetuals-trading-api.md#get-perpetual-account-market-fee-rate). |
+| `symbols[].max_allowed_leverage`     | decimal string | Max allowed leverage (e.g., "100")                                                                                                                                                               |
+| `symbols[].maintenance_margin_rate`  | decimal string | Maintenance margin rate (MMR) for this market (e.g., `"0.007"` = 0.7%). Tiered maintenance on positions may still compute `maintenance_margin` from brackets.                                    |
+| `symbols[].filters`                  | array          | Trading rules (PRICE\_FILTER, LOT\_SIZE, MIN\_NOTIONAL, DEPTH\_MERGE)                                                                                                                            |
 
 **Status Codes**:
 
@@ -91,6 +91,20 @@ For frontend display (margin ratio, break-even price, ROI %, etc.), see `perpetu
 * **Liquidation price**: Returned by API and WebSocket `position_update` for cross-margin positions
 
 ***
+
+Historical and current funding rates for perpetual markets.
+
+## Per-market history
+
+Retrieve the full funding-rate timeline for a single perpetual symbol. Each entry includes the funding rate, premium index, mark price, and index price at that interval. Supports cursor- or page-based pagination for long histories, with short-lived response caching for high-frequency polling.
+
+## Current-rate snapshot
+
+Retrieve the latest funding rate for all active perpetual markets in a single call — useful for dashboards and pre-trade checks.
+
+{% hint style="info" %}
+Endpoints, request parameters, and response schemas follow the same conventions as the rest of the Perpetuals Trading API.&#x20;
+{% endhint %}
 
 ## List pagination
 
@@ -1664,25 +1678,25 @@ GET /perpetual/trades?app_session_id=your-session-id&market=BTCYTEST.USD-PERP&us
 
 **Response Fields**:
 
-| Field                  | Type           | Description                                                                                                                                                                                                    |
-| ---------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `trades`               | array          | Array of trade objects                                                                                                                                                                                         |
-| `trades[].id`          | string         | Trade record ID                                                                                                                                                                                                |
-| `trades[].order_uuid`  | string         | User's own order UUID in this trade (matches create order response)                                                                                                                                            |
-| `trades[].market`      | string         | Trading market                                                                                                                                                                                                 |
-| `trades[].base_asset`  | string         | Base asset symbol (e.g., "BTC")                                                                                                                                                                                |
-| `trades[].quote_asset` | string         | Quote asset symbol (e.g., "USD")                                                                                                                                                                               |
-| `trades[].amount`      | decimal string | Trade amount in base asset                                                                                                                                                                                     |
-| `trades[].price`       | decimal string | Trade execution price                                                                                                                                                                                          |
-| `trades[].is_buyer`    | boolean        | Whether the user was the buyer                                                                                                                                                                                 |
-| `trades[].is_maker`    | boolean        | Whether the user was the maker/liquidity provider                                                                                                                                                              |
-| `trades[].fee`         | decimal string | Trading fee charged to the user                                                                                                                                                                                |
+| Field                  | Type           | Description                                                                                                                                                                                                                          |
+| ---------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `trades`               | array          | Array of trade objects                                                                                                                                                                                                               |
+| `trades[].id`          | string         | Trade record ID                                                                                                                                                                                                                      |
+| `trades[].order_uuid`  | string         | User's own order UUID in this trade (matches create order response)                                                                                                                                                                  |
+| `trades[].market`      | string         | Trading market                                                                                                                                                                                                                       |
+| `trades[].base_asset`  | string         | Base asset symbol (e.g., "BTC")                                                                                                                                                                                                      |
+| `trades[].quote_asset` | string         | Quote asset symbol (e.g., "USD")                                                                                                                                                                                                     |
+| `trades[].amount`      | decimal string | Trade amount in base asset                                                                                                                                                                                                           |
+| `trades[].price`       | decimal string | Trade execution price                                                                                                                                                                                                                |
+| `trades[].is_buyer`    | boolean        | Whether the user was the buyer                                                                                                                                                                                                       |
+| `trades[].is_maker`    | boolean        | Whether the user was the maker/liquidity provider                                                                                                                                                                                    |
+| `trades[].fee`         | decimal string | Trading fee charged to the user                                                                                                                                                                                                      |
 | `trades[].exec_type`   | string         | Execution source: `trade` (normal matched trade), `liquidation` (IOC liquidation fill or cross liquidation netting), `liquidation_takeover` (position taken over for force-settlement during liquidation), `adl` (auto-deleveraging) |
-| `trades[].executed_at` | string         | Trade execution timestamp                                                                                                                                                                                      |
-| `trades[].created_at`  | string         | Trade record creation timestamp                                                                                                                                                                                |
-| `page_size`            | integer        | Number of items per page                                                                                                                                                                                       |
-| `next_cursor`          | string         | Cursor pagination token (empty when no more pages)                                                                                                                                                             |
-| `has_more`             | boolean        | Whether another page exists                                                                                                                                                                                    |
+| `trades[].executed_at` | string         | Trade execution timestamp                                                                                                                                                                                                            |
+| `trades[].created_at`  | string         | Trade record creation timestamp                                                                                                                                                                                                      |
+| `page_size`            | integer        | Number of items per page                                                                                                                                                                                                             |
+| `next_cursor`          | string         | Cursor pagination token (empty when no more pages)                                                                                                                                                                                   |
+| `has_more`             | boolean        | Whether another page exists                                                                                                                                                                                                          |
 
 **Note**: The API response only exposes the user's own order UUID and does not expose counterparty information for privacy reasons. User-relative flags (`is_buyer`, `is_maker`) indicate the user's role in the trade.
 

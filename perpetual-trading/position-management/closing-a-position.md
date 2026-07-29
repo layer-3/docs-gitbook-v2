@@ -1,11 +1,11 @@
 ---
-icon: circle-xmark
 description: >-
   How to close a perpetual position fully or partially on Yellow.pro, and what
   happens to your margin and realized PnL.
+icon: circle-xmark
 ---
 
-# Closing a Position (Full or Partial)
+# Closing a Position
 
 Closing a position locks in your **Realized PnL** and releases its margin back to your Available Balance. There are two ways to close: a one-click market close, or a controlled close through the order form.
 
@@ -32,6 +32,20 @@ A **Limit** close lets you exit at a specific price or better (e.g. a take-profi
 
 {% hint style="info" %}
 Take Profit / Stop Loss orders must currently be set manually — they are not automatically linked to a position.
+{% endhint %}
+
+## Reduce only Orders
+
+A **reduce-only** order is a flag you can add to an order to guarantee it can _only_ close an existing position — it can never open a new one or increase the size of the one you already hold. It's a safety mechanism for exiting positions without any risk of accidentally flipping direction or adding exposure.
+
+* **Position-aware validation** — before a reduce-only order is accepted, the system checks that you have an open position **in the correct direction** with enough available size to reduce.
+* **Clear error guidance** — if you have no open position, or if the order side would _increase_ rather than reduce it, you get a plain-language message explaining exactly what's wrong.
+* **One-Way aware** — in [One-Way Mode](/broken/pages/54797b7300bb734c19d73a746256428f0c762a88#one-way-vs-two-way-hedge-mode), a reduce-only order automatically resolves to the correct leg based on your net position direction.
+
+**When to use:** you're placing a take-profit or stop order and want to be certain it can only ever shrink your position — never open a fresh one if your position has already closed.
+
+{% hint style="info" %}
+Reduce-only is especially useful with resting limit or stop orders: if your position is already closed by the time the order triggers, a reduce-only order simply does nothing instead of opening an unwanted new position.
 {% endhint %}
 
 ## After Closing
